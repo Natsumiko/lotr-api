@@ -1,0 +1,319 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-races
+      author: lotr-api
+      comment: "Données initiales - Races de la Terre du Milieu"
+      changes:
+        - insert:
+            tableName: races
+            columns:
+              - column: {name: name, value: "Hobbit"}
+              - column: {name: description, value: "Petites créatures paisibles vivant dans la Comté, connus pour leur amour du confort et de la bonne chère."}
+              - column: {name: origin, value: "Terres de l'Est, migrèrent vers la Comté"}
+              - column: {name: average_lifespan, value: "130 ans environ"}
+              - column: {name: notable_traits, value: "Pieds velus, discrétion naturelle, résistance aux influences magiques"}
+        - insert:
+            tableName: races
+            columns:
+              - column: {name: name, value: "Elfe"}
+              - column: {name: description, value: "Race immortelle, les premiers-nés d'Ilúvatar, maîtres des arts et de la sagesse."}
+              - column: {name: origin, value: "Cuiviénen, au bord des eaux de l'éveil"}
+              - column: {name: average_lifespan, value: "Immortels (sauf mort violente)"}
+              - column: {name: notable_traits, value: "Immortalité, vision nocturne, grâce naturelle, affinité avec la nature"}
+        - insert:
+            tableName: races
+            columns:
+              - column: {name: name, value: "Nain"}
+              - column: {name: description, value: "Peuple robuste et entêté, maîtres forgerons et mineurs, créés par Aulë."}
+              - column: {name: origin, value: "Créés par Aulë sous les montagnes"}
+              - column: {name: average_lifespan, value: "250 ans environ"}
+              - column: {name: notable_traits, value: "Force prodigieuse, résistance, talent pour la forge et la pierre"}
+        - insert:
+            tableName: races
+            columns:
+              - column: {name: name, value: "Homme"}
+              - column: {name: description, value: "Les Secondes Gens d'Ilúvatar, mortels mais destinés à dépasser les autres races."}
+              - column: {name: origin, value: "Hildórien, à l'Est de la Terre du Milieu"}
+              - column: {name: average_lifespan, value: "70-100 ans (Númenóréens : jusqu'à 500 ans)"}
+              - column: {name: notable_traits, value: "Mortalité, adaptabilité, ambition, libre arbitre prononcé"}
+        - insert:
+            tableName: races
+            columns:
+              - column: {name: name, value: "Maia"}
+              - column: {name: description, value: "Êtres spirituels servants des Valar, certains envoyés en Terre du Milieu comme Istari."}
+              - column: {name: origin, value: "Ainur, créés avant le monde"}
+              - column: {name: average_lifespan, value: "Immortels"}
+              - column: {name: notable_traits, value: "Pouvoirs magiques, capacité à prendre forme corporelle, sagesse ancienne"}
+        - insert:
+            tableName: races
+            columns:
+              - column: {name: name, value: "Ent"}
+              - column: {name: description, value: "Gardiens des forêts, bergers des arbres, parmi les créatures les plus anciennes de la Terre du Milieu."}
+              - column: {name: origin, value: "Créés à la demande de Yavanna pour garder les arbres"}
+              - column: {name: average_lifespan, value: "Plusieurs millénaires"}
+              - column: {name: notable_traits, value: "Lenteur réfléchie, force immense, mémoire prodigieuse, affinité totale avec les forêts"}
+
+  - changeSet:
+      id: 002-seed-locations
+      author: lotr-api
+      comment: "Données initiales - Lieux de la Terre du Milieu"
+      changes:
+        - insert:
+            tableName: locations
+            columns:
+              - column: {name: name, value: "La Comté"}
+              - column: {name: description, value: "Paisible région habitée par les Hobbits, connue pour ses collines verdoyantes et ses trous confortables."}
+              - column: {name: type, value: "Région"}
+              - column: {name: region, value: "Eriador, Terre du Milieu"}
+              - column: {name: climate, value: "Tempéré, doux"}
+        - insert:
+            tableName: locations
+            columns:
+              - column: {name: name, value: "Fondcombe"}
+              - column: {name: description, value: "Refuge elfique caché dans une vallée profonde, résidence d'Elrond le Semi-Elfe."}
+              - column: {name: type, value: "Cité"}
+              - column: {name: region, value: "Eriador"}
+              - column: {name: climate, value: "Doux, magiquement protégé"}
+        - insert:
+            tableName: locations
+            columns:
+              - column: {name: name, value: "Mordor"}
+              - column: {name: description, value: "Terre sombre et désolée à l'Est, domaine de Sauron, entourée de montagnes de feu."}
+              - column: {name: type, value: "Région"}
+              - column: {name: region, value: "Sud-Est de la Terre du Milieu"}
+              - column: {name: climate, value: "Volcanique, aride, toxique"}
+        - insert:
+            tableName: locations
+            columns:
+              - column: {name: name, value: "Mont Destin"}
+              - column: {name: description, value: "Volcan au cœur du Mordor où fut forgé l'Anneau Unique, seul endroit où il peut être détruit."}
+              - column: {name: type, value: "Montagne"}
+              - column: {name: region, value: "Mordor"}
+              - column: {name: climate, value: "Volcanique"}
+        - insert:
+            tableName: locations
+            columns:
+              - column: {name: name, value: "La Moria"}
+              - column: {name: description, value: "Ancienne cité naine sous les Monts Brumeux, autrefois appelée Khazad-dûm, splendeur déchue."}
+              - column: {name: type, value: "Cité souterraine"}
+              - column: {name: region, value: "Monts Brumeux"}
+              - column: {name: climate, value: "Souterrain, sombre"}
+        - insert:
+            tableName: locations
+            columns:
+              - column: {name: name, value: "Lothlórien"}
+              - column: {name: description, value: "Forêt elfique enchantée gouvernée par Galadriel et Celeborn, hors du temps ordinaire."}
+              - column: {name: type, value: "Forêt / Royaume elfique"}
+              - column: {name: region, value: "Eriador oriental"}
+              - column: {name: climate, value: "Éternellement printanier, magiquement préservé"}
+        - insert:
+            tableName: locations
+            columns:
+              - column: {name: name, value: "Minas Tirith"}
+              - column: {name: description, value: "Cité blanche de Gondor, siège du Steward et future capitale du Royaume Réunifié."}
+              - column: {name: type, value: "Cité fortifiée"}
+              - column: {name: region, value: "Gondor"}
+              - column: {name: climate, value: "Méditerranéen"}
+        - insert:
+            tableName: locations
+            columns:
+              - column: {name: name, value: "Isengard"}
+              - column: {name: description, value: "Forteresse circulaire d'Orthanc, anciennement gardée par les Ents, puis corrompue par Saroumane."}
+              - column: {name: type, value: "Forteresse"}
+              - column: {name: region, value: "Rohan / Gondor (frontière)"}
+              - column: {name: climate, value: "Tempéré, industrialisé sous Saroumane"}
+
+  - changeSet:
+      id: 002-seed-films
+      author: lotr-api
+      comment: "Données initiales - Films et livres"
+      changes:
+        - insert:
+            tableName: films
+            columns:
+              - column: {name: title, value: "La Communauté de l'Anneau"}
+              - column: {name: type, value: "FILM"}
+              - column: {name: release_year, value: "2001"}
+              - column: {name: director, value: "Peter Jackson"}
+              - column: {name: synopsis, value: "Le hobbit Frodon hérite de l'Anneau Unique et doit rejoindre une communauté pour le porter jusqu'en Mordor."}
+              - column: {name: runtime_minutes, value: "178"}
+              - column: {name: sort_order, value: "1"}
+        - insert:
+            tableName: films
+            columns:
+              - column: {name: title, value: "Les Deux Tours"}
+              - column: {name: type, value: "FILM"}
+              - column: {name: release_year, value: "2002"}
+              - column: {name: director, value: "Peter Jackson"}
+              - column: {name: synopsis, value: "La Communauté dispersée, Frodon et Sam continuent seuls vers le Mordor guidés par Gollum."}
+              - column: {name: runtime_minutes, value: "179"}
+              - column: {name: sort_order, value: "2"}
+        - insert:
+            tableName: films
+            columns:
+              - column: {name: title, value: "Le Retour du Roi"}
+              - column: {name: type, value: "FILM"}
+              - column: {name: release_year, value: "2003"}
+              - column: {name: director, value: "Peter Jackson"}
+              - column: {name: synopsis, value: "La guerre pour la Terre du Milieu atteint son apogée tandis que Frodon approche du Mont Destin."}
+              - column: {name: runtime_minutes, value: "201"}
+              - column: {name: sort_order, value: "3"}
+        - insert:
+            tableName: films
+            columns:
+              - column: {name: title, value: "Le Seigneur des Anneaux"}
+              - column: {name: type, value: "BOOK"}
+              - column: {name: release_year, value: "1954"}
+              - column: {name: director, value: "J.R.R. Tolkien"}
+              - column: {name: synopsis, value: "L'œuvre maîtresse de Tolkien retraçant la quête de la destruction de l'Anneau Unique."}
+              - column: {name: sort_order, value: "4"}
+
+  - changeSet:
+      id: 002-seed-artifacts
+      author: lotr-api
+      comment: "Données initiales - Artefacts"
+      changes:
+        - insert:
+            tableName: artifacts
+            columns:
+              - column: {name: name, value: "L'Anneau Unique"}
+              - column: {name: description, value: "L'Anneau maître forgé par Sauron dans le Mont Destin pour dominer tous les autres Anneaux de Pouvoir."}
+              - column: {name: type, value: "Anneau de Pouvoir"}
+              - column: {name: creator, value: "Sauron"}
+              - column: {name: powers, value: "Invisibilité du porteur, corruption de l'âme, contrôle des porteurs des autres Anneaux, extension de la vie"}
+        - insert:
+            tableName: artifacts
+            columns:
+              - column: {name: name, value: "Sting"}
+              - column: {name: description, value: "Courte épée elfique trouvée par Bilbon dans un repaire de trolls, brille en présence d'Orques."}
+              - column: {name: type, value: "Épée"}
+              - column: {name: creator, value: "Forgerons elfiques de Gondolin"}
+              - column: {name: powers, value: "Brille d'une lueur bleue en présence d'Orques ou de Gobelins"}
+        - insert:
+            tableName: artifacts
+            columns:
+              - column: {name: name, value: "Glamdring"}
+              - column: {name: description, value: "Épée elfique ancienne appartenant à Gandalf, forgée à Gondolin, surnommée le Marteau des Ennemis."}
+              - column: {name: type, value: "Épée"}
+              - column: {name: creator, value: "Forgerons elfiques de Gondolin"}
+              - column: {name: powers, value: "Brille en présence d'Orques, bénédiction elfique ancienne"}
+        - insert:
+            tableName: artifacts
+            columns:
+              - column: {name: name, value: "Le Palantír"}
+              - column: {name: description, value: "Pierre de vision permettant de voir en des lieux éloignés et de communiquer à distance."}
+              - column: {name: type, value: "Pierre de vision"}
+              - column: {name: creator, value: "Númenóréens (d'après les Elfes de Valinor)"}
+              - column: {name: powers, value: "Vision à distance, communication entre pierres, vision du passé et parfois du futur"}
+        - insert:
+            tableName: artifacts
+            columns:
+              - column: {name: name, value: "Narya"}
+              - column: {name: description, value: "L'un des trois Anneaux Elfiques, l'Anneau du Feu, porté par Gandalf."}
+              - column: {name: type, value: "Anneau de Pouvoir"}
+              - column: {name: creator, value: "Celebrimbor"}
+              - column: {name: powers, value: "Résistance à la fatigue et au désespoir, inspiration du courage"}
+
+  - changeSet:
+      id: 002-seed-characters
+      author: lotr-api
+      comment: "Données initiales - Personnages principaux"
+      changes:
+        - insert:
+            tableName: characters
+            columns:
+              - column: {name: name, value: "Frodon Sacquet"}
+              - column: {name: aliases, value: "Porteur de l'Anneau, le Demi-homme"}
+              - column: {name: biography, value: "Hobbit de la Comté qui hérita de l'Anneau Unique de son oncle Bilbon et entreprit la quête de sa destruction."}
+              - column: {name: gender, value: "Masculin"}
+              - column: {name: birth_year, value: "TA 2968"}
+              - column: {name: hair_color, value: "Brun"}
+              - column: {name: eye_color, value: "Bleu"}
+              - column: {name: notable_quote, value: "Je vais prendre l'Anneau, bien que je ne sache pas le chemin."}
+              - column: {name: race_id, valueComputed: "(SELECT id FROM races WHERE name = 'Hobbit')"}
+              - column: {name: birth_location_id, valueComputed: "(SELECT id FROM locations WHERE name = 'La Comté')"}
+        - insert:
+            tableName: characters
+            columns:
+              - column: {name: name, value: "Gandalf"}
+              - column: {name: aliases, value: "Gandalf le Gris, Gandalf le Blanc, Mithrandir, Olórin, le Pèlerin Gris"}
+              - column: {name: biography, value: "Istari (magicien) envoyé en Terre du Milieu par les Valar pour aider les peuples libres contre Sauron."}
+              - column: {name: gender, value: "Masculin (forme corporelle)"}
+              - column: {name: birth_year, value: "Avant la création du monde"}
+              - column: {name: hair_color, value: "Gris puis Blanc"}
+              - column: {name: eye_color, value: "Gris"}
+              - column: {name: notable_quote, value: "Vous ne passerez pas !"}
+              - column: {name: race_id, valueComputed: "(SELECT id FROM races WHERE name = 'Maia')"}
+        - insert:
+            tableName: characters
+            columns:
+              - column: {name: name, value: "Aragorn"}
+              - column: {name: aliases, value: "Grands-Pas, Thorongil, Elessar, le Roi Elessar"}
+              - column: {name: biography, value: "Héritier du trône de Gondor et d'Arnor, Rôdeur du Nord qui prit sa destinée royale lors de la Guerre de l'Anneau."}
+              - column: {name: gender, value: "Masculin"}
+              - column: {name: birth_year, value: "TA 2931"}
+              - column: {name: death_year, value: "FA 120"}
+              - column: {name: hair_color, value: "Brun foncé"}
+              - column: {name: eye_color, value: "Gris"}
+              - column: {name: notable_quote, value: "Ce jour-là vient ! Hommes du Rohan ! Hommes du Gondor ! De l'Ouest !"}
+              - column: {name: race_id, valueComputed: "(SELECT id FROM races WHERE name = 'Homme')"}
+        - insert:
+            tableName: characters
+            columns:
+              - column: {name: name, value: "Legolas"}
+              - column: {name: aliases, value: "Legolas Feuille Verte, Prince des Forêts"}
+              - column: {name: biography, value: "Prince Elfe de la Forêt Noire, archer incomparable et membre de la Communauté de l'Anneau."}
+              - column: {name: gender, value: "Masculin"}
+              - column: {name: birth_year, value: "Âge des Arbres ou Premier Âge"}
+              - column: {name: hair_color, value: "Blond"}
+              - column: {name: eye_color, value: "Bleu"}
+              - column: {name: notable_quote, value: "Un Elfe ne mourra jamais à moins d'être tué ou de mourir de chagrin."}
+              - column: {name: race_id, valueComputed: "(SELECT id FROM races WHERE name = 'Elfe')"}
+        - insert:
+            tableName: characters
+            columns:
+              - column: {name: name, value: "Gimli"}
+              - column: {name: aliases, value: "Elfu-ami, Porteur de la Hache"}
+              - column: {name: biography, value: "Nain de la Montagne Solitaire, fils de Glóin, membre de la Communauté et grand ami de Legolas."}
+              - column: {name: gender, value: "Masculin"}
+              - column: {name: birth_year, value: "TA 2879"}
+              - column: {name: hair_color, value: "Roux"}
+              - column: {name: eye_color, value: "Brun"}
+              - column: {name: notable_quote, value: "Jamais je ne dirai que les Elfes sont de mauvaise compagnie — même après une longue marche !"}
+              - column: {name: race_id, valueComputed: "(SELECT id FROM races WHERE name = 'Nain')"}
+        - insert:
+            tableName: characters
+            columns:
+              - column: {name: name, value: "Saroumane"}
+              - column: {name: aliases, value: "Curunír, Saroumane le Blanc, l'Homme aux couleurs multiples"}
+              - column: {name: biography, value: "Chef des Istari, corrompu par sa quête du pouvoir et la contemplation de Palantír, traître à la cause des peuples libres."}
+              - column: {name: gender, value: "Masculin (forme corporelle)"}
+              - column: {name: hair_color, value: "Blanc"}
+              - column: {name: eye_color, value: "Noir"}
+              - column: {name: notable_quote, value: "Le puissant ont toujours eu le droit de régner."}
+              - column: {name: race_id, valueComputed: "(SELECT id FROM races WHERE name = 'Maia')"}
+        - insert:
+            tableName: characters
+            columns:
+              - column: {name: name, value: "Gollum"}
+              - column: {name: aliases, value: "Sméagol, l'Ancien, l'Être visqueux"}
+              - column: {name: biography, value: "Autrefois Hobbit nommé Sméagol, corrompu sur 500 ans par l'Anneau Unique qu'il appelle son Trésor."}
+              - column: {name: gender, value: "Masculin"}
+              - column: {name: birth_year, value: "TA 2430 environ"}
+              - column: {name: hair_color, value: "Aucun (chauve)"}
+              - column: {name: eye_color, value: "Pâle, lumineux dans le noir"}
+              - column: {name: notable_quote, value: "Mon Trésor... mon Trésor..."}
+              - column: {name: race_id, valueComputed: "(SELECT id FROM races WHERE name = 'Hobbit')"}
+        - insert:
+            tableName: characters
+            columns:
+              - column: {name: name, value: "Galadriel"}
+              - column: {name: aliases, value: "Dame de Lothlórien, Dame de Lumière, Artanis"}
+              - column: {name: biography, value: "L'une des Elfes les plus puissantes et les plus sages, co-dirigeante de Lothlórien avec Celeborn, porteuse de Nenya."}
+              - column: {name: gender, value: "Féminin"}
+              - column: {name: birth_year, value: "Premier Âge"}
+              - column: {name: hair_color, value: "Or argenté"}
+              - column: {name: eye_color, value: "Bleu-gris"}
+              - column: {name: notable_quote, value: "Même le plus petit des êtres peut changer le cours du futur."}
+              - column: {name: race_id, valueComputed: "(SELECT id FROM races WHERE name = 'Elfe')"}
+              - column: {name: birth_location_id, valueComputed: "(SELECT id FROM locations WHERE name = 'Lothlórien')"}

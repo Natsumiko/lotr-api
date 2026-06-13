@@ -1,0 +1,34 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: lotr-api-ingress
+  namespace: lotr-api
+  annotations:
+    # cert-manager génère automatiquement un certificat Let's Encrypt
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    # Rate limiting — protège l'API des abus
+    nginx.ingress.kubernetes.io/limit-rps: "20"
+    nginx.ingress.kubernetes.io/limit-connections: "10"
+    # CORS pour le frontend Vue
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+    nginx.ingress.kubernetes.io/cors-allow-origin: "https://lotr-api.info"
+    nginx.ingress.kubernetes.io/cors-allow-methods: "GET, OPTIONS"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - lotr-api.info
+        - www.lotr-api.info
+      secretName: lotr-api-tls
+  rules:
+    - host: lotr-api.info
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: lotr-api-svc
+                port:
+                  number: 80

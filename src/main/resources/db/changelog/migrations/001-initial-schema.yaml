@@ -1,0 +1,387 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-races
+      author: lotr-api
+      comment: "Création de la table races"
+      changes:
+        - createTable:
+            tableName: races
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: origin
+                  type: VARCHAR(255)
+              - column:
+                  name: average_lifespan
+                  type: VARCHAR(100)
+              - column:
+                  name: notable_traits
+                  type: TEXT
+              - column:
+                  name: image_url
+                  type: VARCHAR(500)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+  - changeSet:
+      id: 001-create-locations
+      author: lotr-api
+      comment: "Création de la table locations"
+      changes:
+        - createTable:
+            tableName: locations
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: type
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: region
+                  type: VARCHAR(200)
+              - column:
+                  name: climate
+                  type: VARCHAR(100)
+              - column:
+                  name: image_url
+                  type: VARCHAR(500)
+              - column:
+                  name: parent_location_id
+                  type: BIGINT
+                  constraints:
+                    foreignKeyName: fk_location_parent
+                    references: locations(id)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+  - changeSet:
+      id: 001-create-films
+      author: lotr-api
+      comment: "Création de la table films"
+      changes:
+        - createTable:
+            tableName: films
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: type
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: release_year
+                  type: INTEGER
+              - column:
+                  name: director
+                  type: VARCHAR(200)
+              - column:
+                  name: synopsis
+                  type: TEXT
+              - column:
+                  name: runtime_minutes
+                  type: INTEGER
+              - column:
+                  name: image_url
+                  type: VARCHAR(500)
+              - column:
+                  name: sort_order
+                  type: INTEGER
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+  - changeSet:
+      id: 001-create-characters
+      author: lotr-api
+      comment: "Création de la table characters"
+      changes:
+        - createTable:
+            tableName: characters
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: aliases
+                  type: TEXT
+              - column:
+                  name: biography
+                  type: TEXT
+              - column:
+                  name: gender
+                  type: VARCHAR(50)
+              - column:
+                  name: birth_year
+                  type: VARCHAR(100)
+              - column:
+                  name: death_year
+                  type: VARCHAR(100)
+              - column:
+                  name: hair_color
+                  type: VARCHAR(100)
+              - column:
+                  name: eye_color
+                  type: VARCHAR(100)
+              - column:
+                  name: height
+                  type: VARCHAR(100)
+              - column:
+                  name: notable_quote
+                  type: TEXT
+              - column:
+                  name: image_url
+                  type: VARCHAR(500)
+              - column:
+                  name: race_id
+                  type: BIGINT
+                  constraints:
+                    foreignKeyName: fk_character_race
+                    references: races(id)
+              - column:
+                  name: birth_location_id
+                  type: BIGINT
+                  constraints:
+                    foreignKeyName: fk_character_birth_location
+                    references: locations(id)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+  - changeSet:
+      id: 001-create-artifacts
+      author: lotr-api
+      comment: "Création de la table artifacts"
+      changes:
+        - createTable:
+            tableName: artifacts
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: type
+                  type: VARCHAR(100)
+              - column:
+                  name: creator
+                  type: VARCHAR(200)
+              - column:
+                  name: powers
+                  type: TEXT
+              - column:
+                  name: image_url
+                  type: VARCHAR(500)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+  # ── Tables de jointure (Many-to-Many) ─────────────────────────────────────
+
+  - changeSet:
+      id: 001-create-character-films
+      author: lotr-api
+      changes:
+        - createTable:
+            tableName: character_films
+            columns:
+              - column:
+                  name: character_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_cf_character
+                    references: characters(id)
+              - column:
+                  name: film_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_cf_film
+                    references: films(id)
+        - addPrimaryKey:
+            tableName: character_films
+            columnNames: character_id, film_id
+
+  - changeSet:
+      id: 001-create-character-artifacts
+      author: lotr-api
+      changes:
+        - createTable:
+            tableName: character_artifacts
+            columns:
+              - column:
+                  name: character_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_ca_character
+                    references: characters(id)
+              - column:
+                  name: artifact_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_ca_artifact
+                    references: artifacts(id)
+        - addPrimaryKey:
+            tableName: character_artifacts
+            columnNames: character_id, artifact_id
+
+  - changeSet:
+      id: 001-create-character-allies
+      author: lotr-api
+      comment: "Relation Many-to-Many auto-référentielle : alliés"
+      changes:
+        - createTable:
+            tableName: character_allies
+            columns:
+              - column:
+                  name: character_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_ally_character
+                    references: characters(id)
+              - column:
+                  name: ally_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_ally_ally
+                    references: characters(id)
+        - addPrimaryKey:
+            tableName: character_allies
+            columnNames: character_id, ally_id
+
+  - changeSet:
+      id: 001-create-film-locations
+      author: lotr-api
+      changes:
+        - createTable:
+            tableName: film_locations
+            columns:
+              - column:
+                  name: film_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_fl_film
+                    references: films(id)
+              - column:
+                  name: location_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_fl_location
+                    references: locations(id)
+        - addPrimaryKey:
+            tableName: film_locations
+            columnNames: film_id, location_id
+
+  # ── Index ─────────────────────────────────────────────────────────────────
+
+  - changeSet:
+      id: 001-create-indexes
+      author: lotr-api
+      changes:
+        - createIndex:
+            tableName: characters
+            indexName: idx_characters_name
+            columns:
+              - column:
+                  name: name
+        - createIndex:
+            tableName: characters
+            indexName: idx_characters_race
+            columns:
+              - column:
+                  name: race_id
+        - createIndex:
+            tableName: locations
+            indexName: idx_locations_type
+            columns:
+              - column:
+                  name: type

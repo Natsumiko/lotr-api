@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lotr-api
+  namespace: lotr-api
+  labels:
+    app: lotr-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: lotr-api
+  # Stratégie de déploiement : rolling update — zéro downtime
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1        # au plus 1 pod en plus pendant le déploiement
+      maxUnavailable: 0  # jamais de pod indisponible pendant le déploiement
+  template:
+    metadata:
+      labels:
+        app: lotr-api
+    spec:
+      containers:
+        - name: lotr-api
+          # L'image est mise à jour par GitHub Actions à chaque push sur main
+          image: ghcr.io/your-org/lotr-api:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            # Variables non sensibles depuis le ConfigMap
+            - name: DB_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: lotr-api-config
+                  key: DB_URL
+            - name: SPRING_PROFILES_ACTIVE
+              valueFrom:
+                configMapKeyRef:
+                  name: lotr-api-config
+                  key: SPRING_PROFILES_ACTIVE
+            # Variables sensibles depuis le Secret
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: lotr-api-secrets
+                  key: DB_USERNAME
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: lotr-api-secrets
+                  key: DB_PASSWORD
+            - name: JASYPT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: lotr-api-secrets
+                  key: JASYPT_SECRET
+          # Liveness probe : K8s redémarre le pod si l'app ne répond plus
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 15
+            failureThreshold: 3
+          # Readiness probe : K8s n'envoie du trafic que si l'app est prête
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lotr-api-svc
+  namespace: lotr-api
+spec:
+  selector:
+    app: lotr-api
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP

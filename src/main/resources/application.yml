@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: lotr-api
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/lotrdb}
+    # Les valeurs ENC(...) sont chiffrées avec Jasypt
+    # Pour chiffrer : java -cp jasypt.jar org.jasypt.intf.cli.JasyptPBEStringEncryptionCLI input="monmotdepasse" password="JASYPT_SECRET"
+    username: ${DB_USERNAME:lotr}
+    password: ${DB_PASSWORD:lotr}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate  # Liquibase gère le schéma, JPA valide seulement
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        default_batch_fetch_size: 20  # optimisation N+1
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+
+# Jasypt — clé de chiffrement passée en variable d'environnement
+jasypt:
+  encryptor:
+    password: ${JASYPT_SECRET:dev-secret-change-in-prod}
+    algorithm: PBEWithMD5AndDES
+
+# Springdoc OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: alpha
+    tagsSorter: alpha
+  info:
+    title: The Lord of the Rings API
+    description: |
+      Open Source REST API providing data about J.R.R. Tolkien's Middle-earth universe.
+      Characters, races, locations, films, and artifacts — all with their relationships.
+    version: 1.0.0
+    license:
+      name: MIT License
+      url: https://opensource.org/licenses/MIT
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Pagination par défaut
+app:
+  pagination:
+    default-page-size: 20
+    max-page-size: 100

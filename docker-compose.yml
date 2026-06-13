@@ -1,0 +1,40 @@
+version: '3.9'
+
+services:
+
+  # ── PostgreSQL ───────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: lotr-postgres
+    environment:
+      POSTGRES_DB: lotrdb
+      POSTGRES_USER: lotr
+      POSTGRES_PASSWORD: lotr
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lotr -d lotrdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── API Spring Boot ──────────────────────────────────────────────────────────
+  api:
+    build: .
+    container_name: lotr-api
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/lotrdb
+      DB_USERNAME: lotr
+      DB_PASSWORD: lotr
+      JASYPT_SECRET: dev-secret-change-in-prod
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: on-failure
+
+volumes:
+  postgres_data:

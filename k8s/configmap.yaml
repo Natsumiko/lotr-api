@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lotr-api-config
+  namespace: lotr-api
+data:
+  DB_URL: "jdbc:postgresql://lotr-postgres-svc:5432/lotrdb"
+  SPRING_PROFILES_ACTIVE: "prod"
